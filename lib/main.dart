@@ -1,4 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_navigation/src/root/get_material_app.dart';
+import 'package:get/get_navigation/src/routes/get_route.dart';
+import 'package:get/get_navigation/src/routes/transitions_type.dart';
+import 'package:hkbust/routes/app_pages.dart';
+import 'package:hkbust/routes/app_routes.dart';
+
+import 'bindings/initial_binding.dart';
 
 void main() {
   runApp(const MyApp());
@@ -7,30 +14,40 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
+/*  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       home: const MyHomePage(title: 'Flutter Demo Home Page'),
+    );
+  }*/
+
+  @override
+  Widget build(BuildContext context) {
+    return GetMaterialApp(
+      title: 'GetX MVVM 2025 Best Practice',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        primarySwatch: Colors.indigo,
+        useMaterial3: true,
+      ),
+      // Global dependencies (e.g., Dio, SharedPrefs, AuthService)
+      initialBinding: InitialBinding(),
+      // Starting route
+      initialRoute: AppRoutes.home,
+      // All routes centralized
+      getPages: AppPages.pages,
+      // Unified transition
+      defaultTransition: Transition.cupertino,
+      // Optional: 404 page
+      unknownRoute: GetPage(
+        name: '/notfound',
+        page: () => const Scaffold(body: Center(child: Text('Page Not Found'))),
+      ),
     );
   }
 }
