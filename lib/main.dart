@@ -38,7 +38,7 @@ class MyApp extends StatelessWidget {
       // Global dependencies (e.g., Dio, SharedPrefs, AuthService)
       initialBinding: InitialBinding(),
       // Starting route
-      initialRoute: AppRoutes.home,
+      initialRoute: AppRoutes.main,
       // All routes centralized
       getPages: AppPages.pages,
       // Unified transition
