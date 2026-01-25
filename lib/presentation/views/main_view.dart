@@ -6,6 +6,7 @@ import 'package:hkbust/presentation/controllers/main_controller.dart';
 import 'package:hkbust/presentation/views/detail_view.dart';
 import '../../routes/app_routes.dart';
 import '../controllers/home_controller.dart';
+import '../widgets/top_bar.dart';
 import '../widgets/user_card.dart';
 import 'home_view.dart';
 
@@ -15,10 +16,9 @@ class MainView extends GetView<MainController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          title: const Text('Users List'),
-          centerTitle: true,
-        ),
+        appBar: TopBar(leftIcon: Icons.arrow_back,
+          rightIcon: Icons.settings,
+          title: 'Custom Top Bar',),
         body:ModernNavBar3()
       /*     Obx(() {
         if (controller.isLoading.value) {
@@ -61,6 +61,7 @@ class _ModernNavBar3State extends State<ModernNavBar3> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBody: true,
       backgroundColor: Color(0xFF1a1a2e),
       body:
         _pages[_selectedIndex]
